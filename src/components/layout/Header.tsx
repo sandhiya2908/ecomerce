@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search, ShoppingCart, Heart, User, Menu, X, ChevronDown,
-  Bell, Package, LogOut, Settings, LayoutDashboard
+  Bell, Package, LogOut, Settings, LayoutDashboard,
 } from 'lucide-react';
 import { useCartStore } from '@/store/useCartStore';
 import { useWishlistStore } from '@/store/useWishlistStore';
@@ -15,87 +15,81 @@ import { CATEGORIES } from '@/lib/data/products';
 import AnnouncementBar from './AnnouncementBar';
 
 const NAV_ITEMS = [
-  { label: 'Home', href: '/' },
-  { label: 'Shop', href: '/shop', hasMega: true },
-  { label: 'Collections', href: '/collections' },
+  { label: 'Home',         href: '/' },
+  { label: 'Shop',         href: '/shop', hasMega: true },
+  { label: 'Collections',  href: '/collections' },
   { label: 'New Arrivals', href: '/new-arrivals' },
   { label: 'Best Sellers', href: '/best-sellers' },
-  { label: 'Deals', href: '/deals' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Deals',        href: '/deals' },
+  { label: 'About',        href: '/about' },
+  { label: 'Contact',      href: '/contact' },
 ];
 
 export default function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isScrolled, setIsScrolled]     = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [activeMega, setActiveMega] = useState<string | null>(null);
-  const [profileOpen, setProfileOpen] = useState(false);
+  const [activeMega, setActiveMega]     = useState<string | null>(null);
+  const [profileOpen, setProfileOpen]   = useState(false);
 
-  const cartCount = useCartStore(s => s.getItemCount());
-  const wishlistCount = useWishlistStore(s => s.getCount());
+  const cartCount      = useCartStore(s => s.getItemCount());
+  const wishlistCount  = useWishlistStore(s => s.getCount());
   const { openSearch } = useSearchStore();
   const { user, isAuthenticated, logout } = useAuthStore();
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 30);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const fn = () => setIsScrolled(window.scrollY > 30);
+    window.addEventListener('scroll', fn, { passive: true });
+    return () => window.removeEventListener('scroll', fn);
   }, []);
 
   return (
     <>
       <AnnouncementBar />
 
-      {/* Main Header */}
-      <header
-        className={`sticky top-0 z-50 transition-all duration-400 ${
-          isScrolled
-            ? 'bg-white/96 backdrop-blur-xl shadow-[0_2px_20px_rgba(139,94,60,0.08)] border-b border-[#E8D8C4]/60'
-            : 'bg-white border-b border-[#E8D8C4]/40'
-        }`}
-      >
-        {/* Top row: Logo | Search | Actions */}
+      <header className={`sticky top-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-white/96 backdrop-blur-xl shadow-[0_2px_12px_rgba(139,94,60,0.08)] border-b border-[#E8D8C4]/60'
+          : 'bg-white border-b border-[#E8D8C4]/40'
+      }`}>
+        {/* ── Top row ── */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between h-16 lg:h-[72px] gap-6">
+          <div className="flex items-center justify-between h-14 lg:h-16 gap-5">
 
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#8B5E3C] to-[#D4AF37] flex items-center justify-center shadow-sm">
-                <span className="text-white font-bold text-sm tracking-widest font-display">L</span>
+            <Link href="/" className="flex items-center gap-2 shrink-0 group">
+              <div className="w-8 h-8 bg-gradient-to-br from-[#8B5E3C] to-[#D4AF37] flex items-center justify-center shadow-sm" style={{ borderRadius: 4 }}>
+                <span className="text-white font-bold text-sm font-display">L</span>
               </div>
               <div className="flex flex-col leading-none">
-                <span className="font-display text-lg font-bold text-[#1F1F1F] tracking-tight group-hover:text-[#8B5E3C] transition-colors">LUXE</span>
-                <span className="text-[8px] tracking-[0.2em] text-[#8B5E3C] uppercase font-medium hidden sm:block">Premium Store</span>
+                <span className="font-display text-[17px] font-bold text-[#1F1F1F] tracking-tight group-hover:text-[#8B5E3C] transition-colors">LUXE</span>
+                <span className="text-[7px] tracking-[0.2em] text-[#8B5E3C] uppercase font-medium hidden sm:block">Premium Store</span>
               </div>
             </Link>
 
             {/* Desktop Search */}
-            <button
-              onClick={openSearch}
-              className="hidden lg:flex items-center gap-3 flex-1 max-w-sm bg-[#FAF8F5] hover:bg-[#F5EFE6] text-[#777] rounded-full px-4 py-2.5 text-sm transition-all duration-200 border border-[#E8D8C4] hover:border-[#D4AF37]/50 group"
-            >
-              <Search size={15} className="text-[#8B5E3C] group-hover:text-[#D4AF37] transition-colors" />
-              <span className="flex-1 text-left text-[#999] text-xs">Search for products...</span>
+            <button onClick={openSearch}
+              className="hidden lg:flex items-center gap-2.5 flex-1 max-w-[300px] bg-[#FAF8F5] text-[#777] px-4 py-2.5 text-sm transition-all border border-[#E8D8C4] hover:border-[#8B5E3C]/40 group"
+              style={{ borderRadius: 4 }}>
+              <Search size={14} className="text-[#8B5E3C] shrink-0" />
+              <span className="text-[12px] text-[#aaa]">Search for products...</span>
             </button>
 
             {/* Actions */}
             <div className="flex items-center gap-0.5">
               {/* Mobile search */}
-              <button onClick={openSearch} className="lg:hidden p-2 text-[#555] hover:text-[#8B5E3C] hover:bg-[#FAF8F5] rounded-xl transition-colors">
-                <Search size={19} />
+              <button onClick={openSearch}
+                className="lg:hidden p-2 text-[#555] hover:text-[#8B5E3C] hover:bg-[#FAF8F5] transition-colors" style={{ borderRadius: 4 }}>
+                <Search size={18} />
               </button>
 
-              {/* My Account */}
+              {/* Account */}
               <div className="relative hidden sm:block">
-                <button
-                  onClick={() => setProfileOpen(!profileOpen)}
-                  className="flex items-center gap-1.5 p-2 text-[#555] hover:text-[#8B5E3C] hover:bg-[#FAF8F5] rounded-xl transition-colors"
-                >
+                <button onClick={() => setProfileOpen(!profileOpen)}
+                  className="flex items-center gap-1 p-2 text-[#555] hover:text-[#8B5E3C] hover:bg-[#FAF8F5] transition-colors" style={{ borderRadius: 4 }}>
                   {user?.avatar
                     ? <img src={user.avatar} className="w-5 h-5 rounded-full object-cover" alt={user.name} />
-                    : <User size={19} />
-                  }
-                  <span className="text-xs font-medium hidden xl:block">
+                    : <User size={18} />}
+                  <span className="text-[11px] font-semibold hidden xl:block">
                     {isAuthenticated ? user?.name?.split(' ')[0] : 'My Account'}
                   </span>
                 </button>
@@ -103,46 +97,48 @@ export default function Header() {
                 <AnimatePresence>
                   {profileOpen && (
                     <motion.div
-                      initial={{ opacity: 0, y: 6, scale: 0.96 }}
+                      initial={{ opacity: 0, y: 6, scale: 0.97 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 6, scale: 0.96 }}
-                      transition={{ duration: 0.15 }}
-                      className="absolute right-0 top-full mt-2 w-52 bg-white rounded-2xl shadow-xl border border-[#E8D8C4] py-2 z-50"
-                    >
+                      exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                      transition={{ duration: 0.14 }}
+                      className="absolute right-0 top-full mt-1.5 w-52 bg-white shadow-xl border border-[#E8D8C4] py-1.5 z-50"
+                      style={{ borderRadius: 6 }}>
                       {isAuthenticated ? (
                         <>
-                          <div className="px-4 py-3 border-b border-[#F5EFE6]">
-                            <p className="font-semibold text-sm text-[#1F1F1F]">{user?.name}</p>
-                            <p className="text-xs text-[#777] truncate mt-0.5">{user?.email}</p>
+                          <div className="px-4 py-2.5 border-b border-[#F5EFE6]">
+                            <p className="font-bold text-[13px] text-[#1F1F1F]">{user?.name}</p>
+                            <p className="text-[11px] text-[#777] truncate">{user?.email}</p>
                           </div>
                           {[
-                            { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-                            { href: '/dashboard/orders', icon: Package, label: 'My Orders' },
-                            { href: '/dashboard/notifications', icon: Bell, label: 'Notifications' },
-                            { href: '/dashboard/settings', icon: Settings, label: 'Settings' },
+                            { href: '/dashboard',               icon: LayoutDashboard, label: 'Dashboard' },
+                            { href: '/dashboard/orders',        icon: Package,         label: 'My Orders' },
+                            { href: '/dashboard/notifications', icon: Bell,            label: 'Notifications' },
+                            { href: '/dashboard/settings',      icon: Settings,        label: 'Settings' },
                           ].map(item => (
                             <Link key={item.href} href={item.href} onClick={() => setProfileOpen(false)}
-                              className="flex items-center gap-3 px-4 py-2.5 text-sm text-[#555] hover:bg-[#FAF8F5] hover:text-[#8B5E3C] transition-colors">
-                              <item.icon size={14} className="text-[#8B5E3C]" />
+                              className="flex items-center gap-2.5 px-4 py-2 text-[12px] text-[#555] hover:bg-[#FAF8F5] hover:text-[#8B5E3C] transition-colors">
+                              <item.icon size={13} className="text-[#8B5E3C]" />
                               {item.label}
                             </Link>
                           ))}
                           <div className="border-t border-[#F5EFE6] mt-1">
                             <button onClick={() => { logout(); setProfileOpen(false); }}
-                              className="flex items-center gap-3 px-4 py-2.5 text-sm text-red-500 hover:bg-red-50 transition-colors w-full">
-                              <LogOut size={14} /> Sign Out
+                              className="flex items-center gap-2.5 px-4 py-2 text-[12px] text-red-500 hover:bg-red-50 transition-colors w-full">
+                              <LogOut size={13} /> Sign Out
                             </button>
                           </div>
                         </>
                       ) : (
                         <div className="px-4 py-3">
-                          <p className="text-xs text-[#777] mb-3">Sign in to access your account</p>
+                          <p className="text-[11px] text-[#777] mb-2.5">Sign in to access your account</p>
                           <Link href="/auth/login" onClick={() => setProfileOpen(false)}
-                            className="block w-full bg-[#8B5E3C] text-white text-center py-2 rounded-xl text-xs font-semibold hover:bg-[#7a5234] transition-colors">
+                            className="block w-full bg-[#8B5E3C] text-white text-center py-2 text-[12px] font-bold hover:bg-[#7a5234] transition-colors"
+                            style={{ borderRadius: 3 }}>
                             Sign In
                           </Link>
                           <Link href="/auth/register" onClick={() => setProfileOpen(false)}
-                            className="block w-full border border-[#E8D8C4] text-center py-2 rounded-xl text-xs font-medium mt-2 hover:bg-[#FAF8F5] transition-colors text-[#555]">
+                            className="block w-full border border-[#E8D8C4] text-center py-2 text-[12px] font-medium mt-1.5 hover:bg-[#FAF8F5] transition-colors text-[#555]"
+                            style={{ borderRadius: 3 }}>
                             Create Account
                           </Link>
                         </div>
@@ -153,71 +149,58 @@ export default function Header() {
               </div>
 
               {/* Wishlist */}
-              <Link href="/wishlist" className="relative p-2 text-[#555] hover:text-[#8B5E3C] hover:bg-[#FAF8F5] rounded-xl transition-colors">
-                <Heart size={19} />
+              <Link href="/wishlist"
+                className="relative p-2 text-[#555] hover:text-[#8B5E3C] hover:bg-[#FAF8F5] transition-colors" style={{ borderRadius: 4 }}>
+                <Heart size={18} />
                 {wishlistCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 bg-[#D4AF37] text-white text-[9px] font-bold min-w-[16px] h-4 rounded-full flex items-center justify-center px-0.5 leading-none">
+                  <span className="absolute -top-0.5 -right-0.5 bg-[#D4AF37] text-white text-[9px] font-bold min-w-[15px] h-[15px] rounded-full flex items-center justify-center px-0.5 leading-none">
                     {wishlistCount > 99 ? '99+' : wishlistCount}
                   </span>
                 )}
               </Link>
 
               {/* Cart */}
-              <button
-                onClick={() => useCartStore.getState().openCart()}
-                className="relative p-2 text-[#555] hover:text-[#8B5E3C] hover:bg-[#FAF8F5] rounded-xl transition-colors"
-              >
-                <ShoppingCart size={19} />
+              <button onClick={() => useCartStore.getState().openCart()}
+                className="relative p-2 text-[#555] hover:text-[#8B5E3C] hover:bg-[#FAF8F5] transition-colors" style={{ borderRadius: 4 }}>
+                <ShoppingCart size={18} />
                 {cartCount > 0 && (
                   <motion.span
                     key={cartCount}
                     initial={{ scale: 1.4 }}
                     animate={{ scale: 1 }}
-                    className="absolute -top-0.5 -right-0.5 bg-[#8B5E3C] text-white text-[9px] font-bold min-w-[16px] h-4 rounded-full flex items-center justify-center px-0.5 leading-none"
+                    className="absolute -top-0.5 -right-0.5 bg-[#8B5E3C] text-white text-[9px] font-bold min-w-[15px] h-[15px] rounded-full flex items-center justify-center px-0.5 leading-none"
                   >
                     {cartCount > 99 ? '99+' : cartCount}
                   </motion.span>
                 )}
-                {cartCount > 0 && (
-                  <span className="hidden xl:block text-[10px] text-[#8B5E3C] font-semibold absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                    Cart
-                  </span>
-                )}
               </button>
 
-              {/* Mobile menu */}
-              <button
-                onClick={() => setIsMobileOpen(!isMobileOpen)}
-                className="lg:hidden p-2 text-[#555] hover:text-[#8B5E3C] hover:bg-[#FAF8F5] rounded-xl transition-colors ml-1"
-              >
-                {isMobileOpen ? <X size={19} /> : <Menu size={19} />}
+              {/* Mobile menu toggle */}
+              <button onClick={() => setIsMobileOpen(!isMobileOpen)}
+                className="lg:hidden p-2 text-[#555] hover:text-[#8B5E3C] hover:bg-[#FAF8F5] transition-colors ml-1" style={{ borderRadius: 4 }}>
+                {isMobileOpen ? <X size={18} /> : <Menu size={18} />}
               </button>
             </div>
           </div>
         </div>
 
-        {/* Bottom nav row */}
+        {/* ── Bottom nav row (desktop) ── */}
         <div className="hidden lg:block border-t border-[#E8D8C4]/50 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <nav className="flex items-center justify-center gap-0">
+            <nav className="flex items-center justify-center">
               {NAV_ITEMS.map(item => (
-                <div
-                  key={item.label}
-                  className="relative"
+                <div key={item.label} className="relative"
                   onMouseEnter={() => item.hasMega && setActiveMega(item.label)}
-                  onMouseLeave={() => setActiveMega(null)}
-                >
-                  <Link
-                    href={item.href}
-                    className={`flex items-center gap-1 px-4 py-3 text-xs font-semibold uppercase tracking-wider transition-all duration-200 border-b-2 ${
+                  onMouseLeave={() => setActiveMega(null)}>
+                  <Link href={item.href}
+                    className={`flex items-center gap-1 px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider transition-all border-b-2 ${
                       activeMega === item.label
                         ? 'text-[#8B5E3C] border-[#8B5E3C]'
                         : 'text-[#555] hover:text-[#8B5E3C] border-transparent hover:border-[#D4AF37]'
-                    }`}
-                  >
+                    }`}>
                     {item.label}
                     {item.hasMega && (
-                      <ChevronDown size={11} className={`transition-transform duration-200 ${activeMega === item.label ? 'rotate-180' : ''}`} />
+                      <ChevronDown size={10} className={`transition-transform duration-200 ${activeMega === item.label ? 'rotate-180' : ''}`} />
                     )}
                   </Link>
                 </div>
@@ -226,71 +209,70 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Mega Menu */}
+        {/* ── Mega Menu ── */}
         <AnimatePresence>
           {activeMega && (
             <motion.div
-              initial={{ opacity: 0, y: -8 }}
+              initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.18 }}
-              className="absolute left-0 right-0 bg-white border-t border-[#E8D8C4]/50 shadow-2xl z-40"
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.16 }}
+              className="absolute left-0 right-0 bg-white border-t border-[#E8D8C4]/50 shadow-xl z-40"
               onMouseEnter={() => setActiveMega(activeMega)}
-              onMouseLeave={() => setActiveMega(null)}
-            >
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-                <div className="grid grid-cols-6 gap-4">
+              onMouseLeave={() => setActiveMega(null)}>
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 py-7">
+                <div className="grid grid-cols-6 gap-3">
                   {CATEGORIES.slice(0, 12).map(cat => (
-                    <Link
-                      key={cat.id}
-                      href={`/category/${cat.slug}`}
+                    <Link key={cat.id} href={`/category/${cat.slug}`}
                       onClick={() => setActiveMega(null)}
-                      className="group flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-[#FAF8F5] transition-colors text-center"
-                    >
-                      <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-[#E8D8C4] group-hover:border-[#D4AF37] transition-colors">
+                      className="group flex flex-col items-center gap-2 p-3 hover:bg-[#FAF8F5] transition-colors text-center">
+                      <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#E8D8C4] group-hover:border-[#D4AF37] transition-colors">
                         <img src={cat.image} alt={cat.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
                       </div>
-                      <span className="text-[11px] font-semibold text-[#555] group-hover:text-[#8B5E3C] transition-colors">{cat.name}</span>
+                      <span className="text-[10px] font-bold text-[#555] group-hover:text-[#8B5E3C] transition-colors">{cat.name}</span>
                     </Link>
                   ))}
                 </div>
-                <div className="mt-5 pt-5 border-t border-[#E8D8C4]/50 flex gap-4">
-                  <Link href="/shop" onClick={() => setActiveMega(null)} className="text-xs text-[#8B5E3C] font-semibold hover:text-[#D4AF37] transition-colors">View All Categories →</Link>
-                  <Link href="/deals" onClick={() => setActiveMega(null)} className="text-xs text-[#8B5E3C] font-semibold hover:text-[#D4AF37] transition-colors">Today&apos;s Deals →</Link>
+                <div className="mt-4 pt-4 border-t border-[#E8D8C4]/50 flex gap-4">
+                  <Link href="/shop" onClick={() => setActiveMega(null)} className="text-[11px] text-[#8B5E3C] font-bold hover:text-[#D4AF37] transition-colors">View All Categories →</Link>
+                  <Link href="/deals" onClick={() => setActiveMega(null)} className="text-[11px] text-[#8B5E3C] font-bold hover:text-[#D4AF37] transition-colors">Today&apos;s Deals →</Link>
                 </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Mobile Menu */}
+        {/* ── Mobile Menu ── */}
         <AnimatePresence>
           {isMobileOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="lg:hidden overflow-hidden bg-white border-t border-[#E8D8C4]/50"
-            >
-              <div className="px-4 py-4 space-y-0.5">
+              className="lg:hidden overflow-hidden bg-white border-t border-[#E8D8C4]/50">
+              <div className="px-4 py-3 space-y-0.5">
                 {NAV_ITEMS.map(item => (
                   <Link key={item.label} href={item.href} onClick={() => setIsMobileOpen(false)}
-                    className="flex items-center py-3 px-3 text-sm font-medium text-[#555] hover:text-[#8B5E3C] hover:bg-[#FAF8F5] rounded-xl transition-colors">
+                    className="flex items-center py-2.5 px-3 text-[13px] font-medium text-[#555] hover:text-[#8B5E3C] hover:bg-[#FAF8F5] transition-colors"
+                    style={{ borderRadius: 4 }}>
                     {item.label}
                   </Link>
                 ))}
-                <div className="pt-3 border-t border-[#E8D8C4]/50 grid grid-cols-2 gap-2 mt-2">
+                <div className="pt-3 border-t border-[#E8D8C4]/50 grid grid-cols-2 gap-2 mt-1">
                   {isAuthenticated ? (
                     <Link href="/dashboard" onClick={() => setIsMobileOpen(false)}
-                      className="col-span-2 flex items-center justify-center gap-2 py-3 bg-[#8B5E3C] text-white rounded-xl text-sm font-semibold">
-                      <User size={15} /> My Dashboard
+                      className="col-span-2 flex items-center justify-center gap-2 py-2.5 bg-[#8B5E3C] text-white text-[13px] font-bold"
+                      style={{ borderRadius: 4 }}>
+                      <User size={14} /> My Dashboard
                     </Link>
                   ) : (
                     <>
                       <Link href="/auth/login" onClick={() => setIsMobileOpen(false)}
-                        className="flex items-center justify-center py-3 border border-[#E8D8C4] rounded-xl text-sm font-medium text-[#555]">Sign In</Link>
+                        className="flex items-center justify-center py-2.5 border border-[#E8D8C4] text-[13px] font-medium text-[#555]"
+                        style={{ borderRadius: 4 }}>Sign In</Link>
                       <Link href="/auth/register" onClick={() => setIsMobileOpen(false)}
-                        className="flex items-center justify-center py-3 bg-[#8B5E3C] text-white rounded-xl text-sm font-semibold">Register</Link>
+                        className="flex items-center justify-center py-2.5 bg-[#8B5E3C] text-white text-[13px] font-bold"
+                        style={{ borderRadius: 4 }}>Register</Link>
                     </>
                   )}
                 </div>

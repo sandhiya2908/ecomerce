@@ -49,7 +49,7 @@ export default function CartSidebar() {
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 bg-[#0f172a] rounded-xl flex items-center justify-center">
+                <div className="w-9 h-9 bg-[#0f172a] rounded flex items-center justify-center">
                   <ShoppingCart size={16} className="text-white" />
                 </div>
                 <div>
@@ -79,7 +79,7 @@ export default function CartSidebar() {
                   </div>
                   <button
                     onClick={closeCart}
-                    className="bg-[#0f172a] text-white px-6 py-2.5 rounded-xl text-sm font-medium hover:bg-[#1e293b] transition-colors"
+                    className="bg-[#0f172a] text-white px-6 py-2.5 rounded text-sm font-medium hover:bg-[#1e293b] transition-colors"
                   >
                     Continue Shopping
                   </button>
@@ -93,9 +93,9 @@ export default function CartSidebar() {
                       initial={{ opacity: 0, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: -20, height: 0, marginBottom: 0 }}
-                      className="flex gap-4 bg-gray-50 rounded-2xl p-3"
+                      className="flex gap-4 bg-gray-50 rounded p-3"
                     >
-                      <div className="w-20 h-20 rounded-xl overflow-hidden bg-white shrink-0">
+                      <div className="w-20 h-20 rounded overflow-hidden bg-white shrink-0">
                         <img src={item.product.images[0]} alt={item.product.name} className="w-full h-full object-cover" />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -108,7 +108,7 @@ export default function CartSidebar() {
                         )}
                         <p className="font-bold text-[#0f172a] text-sm">{formatPrice(item.product.price)}</p>
                         <div className="flex items-center justify-between mt-2">
-                          <div className="flex items-center gap-2 bg-white rounded-xl border border-gray-200 p-1">
+                          <div className="flex items-center gap-2 bg-white rounded border border-gray-200 p-1">
                             <button
                               onClick={() => updateQuantity(item.id, item.quantity - 1)}
                               className="w-6 h-6 rounded-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
@@ -150,15 +150,15 @@ export default function CartSidebar() {
                       onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                       onKeyDown={(e) => e.key === 'Enter' && handleApplyCoupon()}
                       placeholder="Coupon code"
-                      className={`w-full pl-9 pr-3 py-2.5 text-sm border rounded-xl focus:outline-none focus:border-[#10b981] transition-colors ${couponError ? 'border-red-400' : 'border-gray-200'}`}
+                      className={`w-full pl-9 pr-3 py-2.5 text-sm border rounded focus:outline-none focus:border-[#10b981] transition-colors ${couponError ? 'border-red-400' : 'border-gray-200'}`}
                     />
                   </div>
                   {appliedCoupon ? (
-                    <button onClick={removeCoupon} className="px-3 py-2.5 text-sm bg-red-50 text-red-500 rounded-xl hover:bg-red-100 transition-colors whitespace-nowrap">
+                    <button onClick={removeCoupon} className="px-3 py-2.5 text-sm bg-red-50 text-red-500 rounded hover:bg-red-100 transition-colors whitespace-nowrap">
                       Remove
                     </button>
                   ) : (
-                    <button onClick={handleApplyCoupon} className="px-4 py-2.5 text-sm bg-[#0f172a] text-white rounded-xl hover:bg-[#1e293b] transition-colors whitespace-nowrap">
+                    <button onClick={handleApplyCoupon} className="px-4 py-2.5 text-sm bg-[#0f172a] text-white rounded hover:bg-[#1e293b] transition-colors whitespace-nowrap">
                       Apply
                     </button>
                   )}
@@ -196,7 +196,7 @@ export default function CartSidebar() {
 
                 {/* Free shipping nudge */}
                 {subtotal < 999 && (
-                  <div className="bg-amber-50 border border-amber-100 rounded-xl px-3 py-2.5 text-xs text-amber-700 flex items-center gap-2">
+                  <div className="bg-amber-50 border border-amber-100 rounded px-3 py-2.5 text-xs text-amber-700 flex items-center gap-2">
                     <Package size={12} className="shrink-0" />
                     Add {formatPrice(999 - subtotal)} more for free shipping
                   </div>
@@ -205,7 +205,7 @@ export default function CartSidebar() {
                 <Link
                   href="/checkout"
                   onClick={closeCart}
-                  className="flex items-center justify-center gap-2 w-full bg-[#0f172a] hover:bg-[#10b981] text-white py-3.5 rounded-2xl font-semibold text-sm transition-all duration-300 magnetic-btn"
+                  className="flex items-center justify-center gap-2 w-full bg-[#0f172a] hover:bg-[#10b981] text-white py-3.5 rounded font-semibold text-sm transition-all duration-300 magnetic-btn"
                 >
                   Proceed to Checkout <ArrowRight size={16} />
                 </Link>

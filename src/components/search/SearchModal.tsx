@@ -133,7 +133,7 @@ export default function SearchModal() {
                       <div className="space-y-3">
                         {[1, 2, 3].map((i) => (
                           <div key={i} className="flex gap-4 animate-pulse">
-                            <div className="w-16 h-16 bg-gray-100 rounded-xl" />
+                            <div className="w-16 h-16 bg-gray-100 rounded" />
                             <div className="flex-1 space-y-2">
                               <div className="h-4 bg-gray-100 rounded w-2/3" />
                               <div className="h-3 bg-gray-100 rounded w-1/2" />
@@ -150,9 +150,9 @@ export default function SearchModal() {
                               key={product.id}
                               href={`/product/${product.slug}`}
                               onClick={() => { addRecentSearch(query); closeSearch(); }}
-                              className="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 transition-colors group"
+                              className="flex items-center gap-4 p-3 rounded hover:bg-gray-50 transition-colors group"
                             >
-                              <div className="w-14 h-14 rounded-xl overflow-hidden bg-gray-100 shrink-0">
+                              <div className="w-14 h-14 rounded overflow-hidden bg-gray-100 shrink-0">
                                 <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover" />
                               </div>
                               <div className="flex-1 min-w-0">
@@ -174,7 +174,7 @@ export default function SearchModal() {
                           <Link
                             href={`/search?q=${encodeURIComponent(query)}`}
                             onClick={() => { addRecentSearch(query); closeSearch(); }}
-                            className="mt-4 flex items-center justify-center gap-2 w-full py-3 border border-gray-200 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                            className="mt-4 flex items-center justify-center gap-2 w-full py-3 border border-gray-200 rounded text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
                           >
                             View all {results.length} results <ArrowRight size={14} />
                           </Link>
