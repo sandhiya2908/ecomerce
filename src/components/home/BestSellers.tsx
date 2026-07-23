@@ -3,55 +3,110 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, TrendingUp } from 'lucide-react';
+import { ArrowRight, Heart, ShoppingCart, Star } from 'lucide-react';
 import { getBestSellers } from '@/lib/data/products';
-import ProductCard from '@/components/ui/ProductCard';
 import QuickViewModal from '@/components/ui/QuickViewModal';
 import { Product } from '@/lib/types';
+import { useCartStore } from '@/store/useCartStore';
+import { useWishlistStore } from '@/store/useWishlistStore';
+import { formatPrice } from '@/lib/utils';
 
 export default function BestSellers() {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const products = getBestSellers();
+  const addItem = useCartStore(s => s.addItem);
+  const { toggleItem, isWishlisted } = useWishlistStore();
 
   return (
     <>
-      <section className="py-20 bg-[#fafaf8]">
+      <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="flex items-end justify-between mb-12"
+            className="flex items-center justify-between mb-8"
           >
             <div>
-              <div className="flex items-center gap-2 mb-3">
-                <TrendingUp size={18} className="text-[#10b981]" />
-                <p className="text-[#10b981] text-sm font-semibold uppercase tracking-widest">Top Picks</p>
-              </div>
-              <h2 className="font-display text-4xl lg:text-5xl font-bold text-[#0f172a]">
-                Best <span className="font-editorial text-[#10b981]">Sellers</span>
-              </h2>
+              <p className="text-[#8B5E3C] text-[11px] font-bold uppercase tracking-[0.2em] mb-1">Top Picks</p>
+              <h2 className="font-display text-3xl lg:text-4xl font-bold text-[#1F1F1F]">Best Sellers</h2>
             </div>
-            <Link href="/best-sellers" className="hidden md:flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-[#0f172a] transition-colors">
-              View All <ArrowRight size={16} />
+            <Link href="/best-sellers" className="hidden sm:flex items-center gap-1.5 text-xs font-bold text-[#8B5E3C] hover:text-[#D4AF37] transition-colors uppercase tracking-wider">
+              View All <ArrowRight size={13} />
             </Link>
           </motion.div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
-            {products.map((product, i) => (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-              >
-                <ProductCard product={product} onQuickView={setQuickViewProduct} />
-              </motion.div>
-            ))}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+            {products.map((product, i) => {
+              const disc = product.originalPrice && product.originalPrice > product.price
+                ? Math.round((1 - product.price / product.originalPrice) * 100) : null;
+              const wishlisted = isWishlisted(product.id);
+              return (
+                <motion.div
+                  key={product.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.07 }}
+                  className="bg-white rounded-2xl border border-[#E8D8C4]/60 overflow-hidden group hover:shadow-lg hover:shadow-[#8B5E3C]/8 hover:-translate-y-1 transition-all duration-300"
+                >
+                  {/* Image */}
+                  <div className="relative overflow-hidden aspect-square bg-[#FAF8F5]">
+                    <Link href={`/product/${product.slug}`}>
+                      <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </Link>
+
+                    {disc && (
+                      <span className="absolute top-2.5 left-2.5 bg-[#8B5E3C] text-white text-[9px] font-bold px-2 py-0.5 rounded-full">
+                        -{disc}%
+                      </span>
+                    )}
+
+                    <button
+                      onClick={() => toggleItem(product)}
+                      className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/90 flex items-center justify-center shadow-sm border border-[#E8D8C4]"
+                    >
+                      <Heart size={11} className={wishlisted ? 'fill-red-500 text-red-500' : 'text-[#777]'} />
+                    </button>
+
+                    <div className="absolute bottom-0 left-0 right-0 p-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                      <button
+                        onClick={() => addItem(product, 1)}
+                        className="w-full bg-[#8B5E3C] text-white text-[10px] font-bold py-2 rounded-xl hover:bg-[#7a5234] transition-colors flex items-center justify-center gap-1"
+                      >
+                        <ShoppingCart size={11} /> Add to Cart
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Info */}
+                  <div className="p-3">
+                    <p className="text-[#8B5E3C] text-[10px] font-bold uppercase tracking-wide mb-0.5">{product.brand}</p>
+                    <Link href={`/product/${product.slug}`}>
+                      <h3 className="font-semibold text-[#1F1F1F] text-xs line-clamp-2 mb-1.5 hover:text-[#8B5E3C] transition-colors leading-snug">
+                        {product.name}
+                      </h3>
+                    </Link>
+                    <div className="flex items-center gap-0.5 mb-2">
+                      {[1,2,3,4,5].map(s => (
+                        <Star key={s} size={10} className={s <= Math.round(product.rating) ? 'text-[#D4AF37] fill-current' : 'text-[#E8D8C4] fill-current'} />
+                      ))}
+                      <span className="text-[10px] text-[#777] ml-0.5">({product.reviewCount})</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-bold text-sm text-[#1F1F1F]">{formatPrice(product.price)}</span>
+                      {product.originalPrice && product.originalPrice > product.price && (
+                        <span className="text-[#777] text-xs line-through">{formatPrice(product.originalPrice)}</span>
+                      )}
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
+
       {quickViewProduct && (
         <QuickViewModal product={quickViewProduct} onClose={() => setQuickViewProduct(null)} />
       )}

@@ -6,6 +6,7 @@ import BestSellers from '@/components/home/BestSellers';
 import NewArrivals from '@/components/home/NewArrivals';
 import BrandStory from '@/components/home/BrandStory';
 import CustomerReviews from '@/components/home/CustomerReviews';
+import InstagramGallery from '@/components/home/InstagramGallery';
 import NewsletterSection from '@/components/home/NewsletterSection';
 
 export default function HomePage() {
@@ -19,6 +20,7 @@ export default function HomePage() {
       <NewArrivals />
       <BrandStory />
       <CustomerReviews />
+      <InstagramGallery />
       <NewsletterSection />
     </>
   );

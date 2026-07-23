@@ -5,86 +5,63 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { CATEGORIES } from '@/lib/data/products';
 
-const FEATURED = CATEGORIES.filter(c => c.featured).slice(0, 8);
-
-const containerVariants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08 } },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
+const FEATURED = CATEGORIES.filter(c => c.featured).slice(0, 5);
 
 export default function FeaturedCategories() {
   return (
-    <section className="py-20 bg-[#fafaf8]">
+    <section className="py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex items-end justify-between mb-12"
-        >
-          <div>
-            <p className="text-[#10b981] text-sm font-semibold uppercase tracking-widest mb-3">Browse By Category</p>
-            <h2 className="font-display text-4xl lg:text-5xl font-bold text-[#0f172a]">
-              Shop Our<br />
-              <span className="font-editorial text-[#10b981]">Collections</span>
-            </h2>
-          </div>
-          <Link href="/shop" className="hidden md:flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-[#0f172a] transition-colors">
-            All Categories <ArrowRight size={16} />
-          </Link>
-        </motion.div>
-
-        {/* Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6"
-        >
-          {FEATURED.map((cat, index) => (
-            <motion.div key={cat.id} variants={itemVariants}>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          {FEATURED.map((cat, i) => (
+            <motion.div
+              key={cat.id}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.08, duration: 0.45 }}
+            >
               <Link href={`/category/${cat.slug}`} className="group block">
-                <div className={`relative overflow-hidden rounded-2xl bg-white border border-gray-100 hover:border-[#10b981]/30 hover:shadow-xl transition-all duration-300 ${index === 0 ? 'sm:col-span-2 sm:row-span-2' : ''}`}>
-                  {/* Image */}
-                  <div className="relative overflow-hidden aspect-square">
-                    <img
-                      src={cat.image}
-                      alt={cat.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                {/* Image */}
+                <div className="relative overflow-hidden rounded-2xl aspect-square mb-3 bg-[#FAF8F5]">
+                  <img
+                    src={cat.image}
+                    alt={cat.name}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  {/* overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1F1F1F]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-                    {/* Product count */}
-                    <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full px-2.5 py-1 text-xs font-medium text-gray-700">
-                      {cat.productCount}+
-                    </div>
-
-                    {/* Name overlay */}
-                    <div className="absolute bottom-0 left-0 right-0 p-4">
-                      <h3 className="font-semibold text-white text-base">{cat.name}</h3>
-                      <div className="flex items-center gap-1 mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                        <span className="text-white/80 text-xs">Shop now</span>
-                        <ArrowRight size={12} className="text-white/80" />
-                      </div>
-                    </div>
+                  {/* hover cta */}
+                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                    <span className="bg-white text-[#8B5E3C] text-[10px] font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1 whitespace-nowrap">
+                      Shop Now <ArrowRight size={10} />
+                    </span>
                   </div>
+
+                  {/* category icon overlay */}
+                  <div className="absolute top-2.5 left-2.5 w-7 h-7 bg-white/90 backdrop-blur-sm rounded-xl flex items-center justify-center shadow-sm">
+                    <div className="w-3 h-3 rounded-full bg-[#D4AF37]" />
+                  </div>
+                </div>
+
+                {/* Label */}
+                <div className="text-center">
+                  <h3 className="text-sm font-bold text-[#1F1F1F] group-hover:text-[#8B5E3C] transition-colors">
+                    {cat.name}
+                  </h3>
+                  <p className="text-[11px] text-[#777] mt-0.5">Shop Now →</p>
                 </div>
               </Link>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Mobile CTA */}
-        <div className="mt-8 text-center md:hidden">
-          <Link href="/shop" className="inline-flex items-center gap-2 border border-gray-200 text-gray-700 px-6 py-3 rounded-xl text-sm font-medium hover:bg-gray-50 transition-colors">
-            View All Categories <ArrowRight size={16} />
+        <div className="mt-10 text-center">
+          <Link
+            href="/shop"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#8B5E3C] hover:text-[#D4AF37] transition-colors border-b border-[#D4AF37]/50 pb-0.5"
+          >
+            View All Categories <ArrowRight size={14} />
           </Link>
         </div>
       </div>

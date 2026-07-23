@@ -2,145 +2,103 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, ArrowRight, Send } from 'lucide-react';
-import { useState } from 'react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 
 const FOOTER_LINKS = {
-  'Company': [
-    { label: 'About Us', href: '/about' },
-    { label: 'Careers', href: '/careers' },
-    { label: 'Press', href: '/press' },
-    { label: 'Blog', href: '/blog' },
-    { label: 'Contact Us', href: '/contact' },
-  ],
-  'Shop': [
+  Shop: [
     { label: 'All Products', href: '/shop' },
     { label: 'New Arrivals', href: '/new-arrivals' },
     { label: 'Best Sellers', href: '/best-sellers' },
-    { label: 'Sale', href: '/deals' },
+    { label: 'Sale & Deals', href: '/deals' },
     { label: 'Collections', href: '/collections' },
   ],
-  'Customer Service': [
-    { label: 'My Account', href: '/dashboard' },
-    { label: 'Track Order', href: '/track-order' },
-    { label: 'Returns & Exchanges', href: '/returns' },
-    { label: 'Shipping Info', href: '/shipping' },
-    { label: 'FAQ', href: '/faq' },
+  Help: [
+    { label: 'FAQs', href: '/faq' },
+    { label: 'Shipping & Delivery', href: '/shipping' },
+    { label: 'Returns & Refunds', href: '/returns' },
+    { label: 'Track Your Order', href: '/track-order' },
+    { label: 'Contact Us', href: '/contact' },
   ],
-  'Legal': [
-    { label: 'Privacy Policy', href: '/privacy' },
-    { label: 'Terms of Service', href: '/terms' },
-    { label: 'Cookie Policy', href: '/cookies' },
-    { label: 'Accessibility', href: '/accessibility' },
+  About: [
+    { label: 'Our Story', href: '/about' },
+    { label: 'Ingredients', href: '/about' },
+    { label: 'Sustainability', href: '/about' },
+    { label: 'Careers', href: '/careers' },
+    { label: 'Blog', href: '/blog' },
   ],
 };
 
-// Social link icons via SVG since lucide-react v1 doesn't export social icons
-const SOCIAL_LINKS = [
-  { label: 'Instagram', href: '#', char: 'Ig' },
-  { label: 'Twitter', href: '#', char: 'Tw' },
-  { label: 'Facebook', href: '#', char: 'Fb' },
-  { label: 'YouTube', href: '#', char: 'Yt' },
-  { label: 'LinkedIn', href: '#', char: 'Li' },
+const SOCIAL = [
+  { char: 'f', label: 'Facebook', href: '#' },
+  { char: 'tt', label: 'TikTok', href: '#' },
+  { char: 'P', label: 'Pinterest', href: '#' },
+  { char: 'in', label: 'Instagram', href: '#' },
 ];
 
-const PAYMENT_METHODS = ['Visa', 'Mastercard', 'Razorpay', 'UPI', 'NetBanking', 'COD'];
+const PAYMENT = ['VISA', 'MC', 'AMEX', 'PayPal', 'UPI', 'COD'];
 
 export default function Footer() {
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email) {
-      setSubscribed(true);
-      setEmail('');
-    }
-  };
-
   return (
-    <footer className="bg-[#0f172a] text-white">
-      {/* Newsletter Section */}
-      <div className="border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div>
-              <h3 className="font-display text-3xl font-bold mb-2">Stay in the loop</h3>
-              <p className="text-white/60 text-sm">Get exclusive offers, new arrivals, and style inspiration delivered to you.</p>
-            </div>
-            {subscribed ? (
-              <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                className="flex items-center gap-2 bg-emerald-500/20 border border-emerald-500/30 rounded-2xl px-6 py-4"
-              >
-                <div className="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center">✓</div>
-                <span className="text-emerald-400 font-medium">You're subscribed. Thank you!</span>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="flex gap-3 w-full max-w-md">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email address"
-                  className="flex-1 bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-[#10b981] transition-colors"
-                  required
-                />
-                <button
-                  type="submit"
-                  className="bg-[#10b981] hover:bg-[#059669] text-white px-5 py-3 rounded-xl text-sm font-medium transition-colors flex items-center gap-2 whitespace-nowrap"
-                >
-                  Subscribe <Send size={14} />
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      </div>
-
+    <footer className="bg-[#1F1F1F] text-white">
       {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
-          {/* Brand */}
+          {/* Brand col */}
           <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-2 mb-5">
-              <div className="w-9 h-9 bg-[#10b981] rounded-sm flex items-center justify-center">
-                <span className="text-white font-bold text-base tracking-wider">L</span>
+            {/* Logo */}
+            <Link href="/" className="flex items-center gap-2.5 mb-5 group">
+              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#8B5E3C] to-[#D4AF37] flex items-center justify-center shadow-sm">
+                <span className="text-white font-bold text-sm font-display">L</span>
               </div>
-              <span className="font-display text-2xl font-bold tracking-tight">LUXE</span>
+              <div>
+                <span className="font-display text-xl font-bold tracking-tight text-white group-hover:text-[#D4AF37] transition-colors">LUXE</span>
+                <span className="block text-[8px] tracking-[0.2em] text-[#D4AF37]/80 uppercase font-medium">Premium Store</span>
+              </div>
             </Link>
-            <p className="text-white/50 text-sm leading-relaxed mb-6 max-w-xs">
-              Premium multi-category marketplace offering curated collections from the world's finest brands.
+
+            <p className="text-white/50 text-xs leading-relaxed mb-5 max-w-xs">
+              Luxury skincare and beauty essentials crafted for timeless elegance and radiant skin. Premium quality, every day.
             </p>
-            <div className="space-y-2 mb-6">
-              <a href="mailto:hello@luxe.com" className="flex items-center gap-2 text-white/50 hover:text-white text-sm transition-colors">
-                <Mail size={14} /> hello@luxe.com
-              </a>
-              <a href="tel:+918001234567" className="flex items-center gap-2 text-white/50 hover:text-white text-sm transition-colors">
-                <Phone size={14} /> +91 800 123 4567
-              </a>
-              <div className="flex items-center gap-2 text-white/50 text-sm">
-                <MapPin size={14} /> Mumbai, Maharashtra, India
-              </div>
-            </div>
-            <div className="flex gap-3">
-              {SOCIAL_LINKS.map(({ char, href, label }) => (
-                <a key={label} href={href} aria-label={label} className="w-9 h-9 bg-white/10 hover:bg-[#10b981] rounded-full flex items-center justify-center transition-colors text-xs font-bold text-white/70 hover:text-white">
-                  {char}
+
+            {/* Social icons */}
+            <div className="flex gap-2 mb-6">
+              {SOCIAL.map(s => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  aria-label={s.label}
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#D4AF37] flex items-center justify-center transition-colors text-[9px] font-bold text-white/70 hover:text-white"
+                >
+                  {s.char}
                 </a>
               ))}
             </div>
+
+            {/* Contact */}
+            <div className="space-y-2">
+              <a href="mailto:hello@luxe.com" className="flex items-center gap-2 text-white/50 hover:text-[#D4AF37] text-xs transition-colors">
+                <Mail size={12} /> hello@luxe.com
+              </a>
+              <a href="tel:+918001234567" className="flex items-center gap-2 text-white/50 hover:text-[#D4AF37] text-xs transition-colors">
+                <Phone size={12} /> +91 800 123 4567
+              </a>
+              <div className="flex items-center gap-2 text-white/50 text-xs">
+                <MapPin size={12} /> Mumbai, Maharashtra, India
+              </div>
+            </div>
           </div>
 
-          {/* Links */}
+          {/* Link columns */}
           {Object.entries(FOOTER_LINKS).map(([title, links]) => (
             <div key={title}>
-              <h4 className="font-semibold text-sm tracking-wider uppercase text-white/80 mb-4">{title}</h4>
+              <h4 className="font-bold text-xs uppercase tracking-[0.15em] text-white/80 mb-4">{title}</h4>
               <ul className="space-y-2.5">
-                {links.map((link) => (
+                {links.map(link => (
                   <li key={link.label}>
-                    <Link href={link.href} className="text-white/50 hover:text-white text-sm transition-colors hover:translate-x-1 inline-block">
+                    <Link
+                      href={link.href}
+                      className="text-white/45 hover:text-[#D4AF37] text-xs transition-colors hover:translate-x-0.5 inline-block"
+                    >
                       {link.label}
                     </Link>
                   </li>
@@ -148,18 +106,41 @@ export default function Footer() {
               </ul>
             </div>
           ))}
+
+          {/* Payment col */}
+          <div>
+            <h4 className="font-bold text-xs uppercase tracking-[0.15em] text-white/80 mb-4">We Accept</h4>
+            <div className="grid grid-cols-3 gap-1.5 mb-5">
+              {PAYMENT.map(p => (
+                <div key={p} className="bg-white/10 rounded-lg px-1.5 py-1.5 text-center">
+                  <span className="text-[9px] font-bold text-white/70">{p}</span>
+                </div>
+              ))}
+            </div>
+            <div className="bg-white/5 rounded-xl p-3 border border-white/10">
+              <div className="flex items-center gap-2 mb-1">
+                <div className="w-5 h-5 rounded-full bg-[#D4AF37]/20 flex items-center justify-center">
+                  <span className="text-[#D4AF37] text-[10px] font-bold">🔒</span>
+                </div>
+                <p className="text-white/80 text-[10px] font-semibold">Secure Shopping</p>
+              </div>
+              <p className="text-white/40 text-[9px] leading-relaxed">
+                Your data is protected with 256-bit SSL encryption.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
+      {/* Bottom bar */}
       <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-white/40 text-xs">
-            © 2025 LUXE Commerce. All rights reserved.
-          </p>
-          <div className="flex items-center gap-3 flex-wrap justify-center">
-            {PAYMENT_METHODS.map((method) => (
-              <span key={method} className="bg-white/10 text-white/60 text-xs px-2.5 py-1 rounded-md font-medium">{method}</span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-white/35 text-[11px]">© 2025 LUXE Commerce. All Rights Reserved.</p>
+          <div className="flex items-center gap-4">
+            {['Terms of Use', 'Privacy Policy', 'Sitemap'].map(label => (
+              <Link key={label} href="/terms" className="text-white/35 hover:text-white/70 text-[11px] transition-colors">
+                {label}
+              </Link>
             ))}
           </div>
         </div>

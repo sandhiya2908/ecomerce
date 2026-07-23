@@ -3,55 +3,61 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Star, Shield, Truck, RotateCcw } from 'lucide-react';
+import { ArrowRight, Star, Shield, Truck, RotateCcw, Headphones, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const SLIDES = [
   {
     id: 1,
-    eyebrow: 'New Collection · 2025',
-    title: 'Luxury\nRedefined',
-    titleItalic: 'for You.',
-    description: 'Discover premium products curated from the world\'s finest brands. Uncompromising quality, timeless design.',
-    ctaPrimary: { label: 'Explore Collection', href: '/collections' },
-    ctaSecondary: { label: 'View Deals', href: '/deals' },
-    image: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1200&auto=format',
-    accent: '#10b981',
-    bgGradient: 'from-[#f8f4ef] to-[#ede8e0]',
-    stats: [{ value: '50K+', label: 'Happy Customers' }, { value: '1200+', label: 'Premium Brands' }, { value: '4.9★', label: 'Average Rating' }],
+    tag: 'New Collections',
+    title: 'Timeless Beauty,',
+    titleAccent: 'Perfected.',
+    description: 'Elevate your lifestyle with luxurious, porcelain-inspired products crafted for daily elegance.',
+    ctaPrimary: { label: 'Shop Collection', href: '/collections' },
+    ctaSecondary: { label: 'Explore More', href: '/shop' },
+    image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=900&auto=format&fit=crop',
+    floatImg: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=200&auto=format',
+    floatName: 'Glow Serum Set',
+    floatPrice: '₹2,499',
+    bg: 'bg-[#F5EFE6]',
+    accent: '#8B5E3C',
   },
   {
     id: 2,
-    eyebrow: 'Tech Collection',
-    title: 'Future-Ready\nTechnology',
-    titleItalic: 'Awaits.',
-    description: 'The latest in electronics, smartphones, and laptops. Premium tech, premium experience.',
+    tag: 'Tech Essentials',
+    title: 'Future-Ready',
+    titleAccent: 'Technology.',
+    description: 'Premium electronics and gadgets curated from the world\'s finest brands for modern living.',
     ctaPrimary: { label: 'Shop Electronics', href: '/category/electronics' },
-    ctaSecondary: { label: 'View Laptops', href: '/category/laptops' },
-    image: 'https://images.unsplash.com/photo-1526738549149-8e07eca6c147?w=1200&auto=format',
-    accent: '#10b981',
-    bgGradient: 'from-[#eef2f7] to-[#e3eaf5]',
-    stats: [{ value: '245+', label: 'Electronics' }, { value: '98+', label: 'Laptops' }, { value: '189+', label: 'Mobiles' }],
+    ctaSecondary: { label: 'View Deals', href: '/deals' },
+    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&auto=format&fit=crop',
+    floatImg: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=200&auto=format',
+    floatName: 'Sony XM5',
+    floatPrice: '₹34,999',
+    bg: 'bg-[#EEF2F7]',
+    accent: '#8B5E3C',
   },
   {
     id: 3,
-    eyebrow: 'Home & Living',
-    title: 'Transform\nYour Space',
-    titleItalic: 'Beautifully.',
-    description: 'Premium furniture and home decor that tells your story. Scandinavian craftsmanship meets modern design.',
+    tag: 'Home & Living',
+    title: 'Transform Your',
+    titleAccent: 'Space.',
+    description: 'Scandinavian-inspired furniture and decor. Timeless pieces that define modern luxury living.',
     ctaPrimary: { label: 'Shop Furniture', href: '/category/furniture' },
     ctaSecondary: { label: 'Home Decor', href: '/category/home-decor' },
-    image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&auto=format',
-    accent: '#10b981',
-    bgGradient: 'from-[#f0f0ec] to-[#e8e6df]',
-    stats: [{ value: '87+', label: 'Furniture Items' }, { value: '203+', label: 'Decor Pieces' }, { value: '12+', label: 'Top Brands' }],
+    image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&auto=format&fit=crop',
+    floatImg: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=200&auto=format',
+    floatName: 'Nordic Sofa',
+    floatPrice: '₹89,999',
+    bg: 'bg-[#F0EDE8]',
+    accent: '#8B5E3C',
   },
 ];
 
 const TRUST_BADGES = [
-  { icon: Shield, label: '100% Authentic', sub: 'Verified Products' },
-  { icon: Truck, label: 'Free Shipping', sub: 'Orders above ₹999' },
+  { icon: Shield, label: 'Premium Quality', sub: 'Carefully Selected' },
+  { icon: Truck, label: 'Fast Delivery', sub: 'Orders above ₹999' },
   { icon: RotateCcw, label: 'Easy Returns', sub: '30-day policy' },
-  { icon: Star, label: '4.9 Rating', sub: '50K+ Reviews' },
+  { icon: Headphones, label: 'Customer Support', sub: '24/7 Available' },
 ];
 
 export default function HeroSection() {
@@ -59,156 +65,188 @@ export default function HeroSection() {
   const slide = SLIDES[current];
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrent((c) => (c + 1) % SLIDES.length);
-    }, 5000);
-    return () => clearInterval(interval);
+    const t = setInterval(() => setCurrent(c => (c + 1) % SLIDES.length), 5000);
+    return () => clearInterval(t);
   }, []);
 
+  const prev = () => setCurrent(c => (c - 1 + SLIDES.length) % SLIDES.length);
+  const next = () => setCurrent(c => (c + 1) % SLIDES.length);
+
   return (
-    <section className="relative overflow-hidden">
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={slide.id}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.7 }}
-          className={`min-h-[85vh] lg:min-h-[90vh] bg-gradient-to-br ${slide.bgGradient} relative`}
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 h-full">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-[85vh] lg:min-h-[90vh] py-16">
-              {/* Content */}
+    <section>
+      {/* Hero */}
+      <div className={`relative overflow-hidden ${slide.bg} transition-colors duration-700`}>
+        {/* Subtle floral decoration */}
+        <div className="absolute inset-0 opacity-5 pointer-events-none"
+          style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238B5E3C' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" }}
+        />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center min-h-[520px] lg:min-h-[560px] py-12 lg:py-16">
+
+            {/* Left content */}
+            <AnimatePresence mode="wait">
               <motion.div
-                initial={{ opacity: 0, x: -40 }}
+                key={`content-${slide.id}`}
+                initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="z-10"
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.5 }}
+                className="z-10 order-2 lg:order-1"
               >
+                {/* Tag */}
                 <motion.div
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 }}
-                  className="inline-flex items-center gap-2 bg-[#10b981]/10 text-[#10b981] text-xs font-semibold px-4 py-2 rounded-full mb-6 border border-[#10b981]/20"
+                  transition={{ delay: 0.1 }}
+                  className="inline-flex items-center gap-2 mb-5"
                 >
-                  <span className="w-1.5 h-1.5 bg-[#10b981] rounded-full animate-pulse" />
-                  {slide.eyebrow}
+                  <span className="text-[#8B5E3C] text-xs font-bold uppercase tracking-[0.2em]">
+                    {slide.tag}
+                  </span>
+                  <span className="flex-1 h-px w-10 bg-[#D4AF37]" />
                 </motion.div>
 
-                <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-[#0f172a] leading-tight mb-6">
-                  {slide.title.split('\n').map((line, i) => (
-                    <span key={i} className="block">{line}</span>
-                  ))}
-                  <span className="font-editorial text-[#10b981]">{slide.titleItalic}</span>
+                {/* Headline */}
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-bold leading-tight text-[#1F1F1F] mb-4">
+                  {slide.title}
+                  <br />
+                  <span className="text-[#8B5E3C] font-display italic">{slide.titleAccent}</span>
                 </h1>
 
-                <p className="text-gray-600 text-lg leading-relaxed max-w-md mb-8">
+                <p className="text-[#555] text-base leading-relaxed max-w-sm mb-8">
                   {slide.description}
                 </p>
 
-                <div className="flex flex-wrap gap-4 mb-12">
+                {/* CTAs */}
+                <div className="flex flex-wrap gap-3 mb-10">
                   <Link
                     href={slide.ctaPrimary.href}
-                    className="inline-flex items-center gap-2 bg-[#0f172a] text-white px-7 py-4 rounded-2xl font-semibold text-sm hover:bg-[#10b981] transition-all duration-300 magnetic-btn shadow-lg shadow-[#0f172a]/20"
+                    className="inline-flex items-center gap-2 bg-[#8B5E3C] text-white px-6 py-3.5 rounded-full font-semibold text-sm hover:bg-[#7a5234] hover:shadow-lg hover:shadow-[#8B5E3C]/20 transition-all duration-300 group"
                   >
-                    {slide.ctaPrimary.label} <ArrowRight size={16} />
+                    {slide.ctaPrimary.label}
+                    <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
                   </Link>
                   <Link
                     href={slide.ctaSecondary.href}
-                    className="inline-flex items-center gap-2 border-2 border-[#0f172a] text-[#0f172a] px-7 py-4 rounded-2xl font-semibold text-sm hover:bg-[#0f172a] hover:text-white transition-all duration-300 magnetic-btn"
+                    className="inline-flex items-center gap-2 border-2 border-[#1F1F1F]/20 text-[#1F1F1F] px-6 py-3.5 rounded-full font-semibold text-sm hover:border-[#8B5E3C] hover:text-[#8B5E3C] transition-all duration-300"
                   >
                     {slide.ctaSecondary.label}
                   </Link>
                 </div>
 
-                {/* Stats */}
-                <div className="flex gap-8">
-                  {slide.stats.map((stat) => (
-                    <div key={stat.label}>
-                      <p className="font-display text-2xl font-bold text-[#0f172a]">{stat.value}</p>
-                      <p className="text-xs text-gray-500 mt-0.5">{stat.label}</p>
+                {/* Trust mini-badges */}
+                <div className="flex flex-wrap gap-4">
+                  {[
+                    { text: 'Premium Ingredients' },
+                    { text: 'Dermatologically Tested' },
+                    { text: 'Cruelty Free' },
+                  ].map(b => (
+                    <div key={b.text} className="flex items-center gap-1.5">
+                      <div className="w-4 h-4 rounded-full bg-[#D4AF37]/20 flex items-center justify-center">
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+                      </div>
+                      <span className="text-[11px] font-medium text-[#777]">{b.text}</span>
                     </div>
                   ))}
                 </div>
               </motion.div>
+            </AnimatePresence>
 
-              {/* Image */}
+            {/* Right image */}
+            <AnimatePresence mode="wait">
               <motion.div
-                initial={{ opacity: 0, scale: 0.95, x: 40 }}
-                animate={{ opacity: 1, scale: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.1 }}
-                className="relative hidden lg:block"
+                key={`image-${slide.id}`}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.5 }}
+                className="relative order-1 lg:order-2 flex items-center justify-center"
               >
-                <div className="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-2xl">
-                  <img
-                    src={slide.image}
-                    alt="Hero"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                {/* Main image */}
+                <div className="relative w-full max-w-md mx-auto">
+                  <div className="rounded-[28px] overflow-hidden aspect-[4/4.5] shadow-2xl shadow-[#8B5E3C]/15">
+                    <img
+                      src={slide.image}
+                      alt="Hero"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
 
                   {/* Floating product card */}
                   <motion.div
                     animate={{ y: [0, -8, 0] }}
-                    transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                    className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-xl max-w-[180px]"
+                    transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+                    className="absolute bottom-6 right-0 translate-x-4 bg-white rounded-2xl shadow-xl p-3.5 min-w-[160px] border border-[#E8D8C4]"
                   >
-                    <div className="flex items-center gap-1 mb-1">
-                      {[1,2,3,4,5].map(i => <Star key={i} size={10} className="text-amber-400 fill-current" />)}
+                    <div className="flex items-start gap-2.5">
+                      <div className="w-11 h-11 rounded-xl overflow-hidden bg-[#FAF8F5] shrink-0">
+                        <img src={slide.floatImg} alt={slide.floatName} className="w-full h-full object-cover" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-semibold text-[#1F1F1F] line-clamp-1">{slide.floatName}</p>
+                        <div className="flex my-0.5">
+                          {[1,2,3,4,5].map(s => <Star key={s} size={9} className="text-[#D4AF37] fill-current" />)}
+                        </div>
+                        <p className="text-[11px] font-bold text-[#8B5E3C]">{slide.floatPrice}</p>
+                      </div>
                     </div>
-                    <p className="text-xs font-semibold text-gray-900">Premium Quality</p>
-                    <p className="text-xs text-gray-500">4.9 · 50K+ reviews</p>
+                    <button className="mt-2.5 w-full bg-[#1F1F1F] text-white text-[10px] font-bold py-1.5 rounded-lg hover:bg-[#8B5E3C] transition-colors">
+                      ADD TO CART
+                    </button>
                   </motion.div>
 
-                  {/* Sale badge */}
-                  <motion.div
-                    animate={{ rotate: [0, 5, 0, -5, 0] }}
-                    transition={{ duration: 4, repeat: Infinity }}
-                    className="absolute top-6 right-6 bg-red-500 text-white w-16 h-16 rounded-full flex flex-col items-center justify-center shadow-lg"
-                  >
-                    <span className="text-[10px] font-bold">UP TO</span>
-                    <span className="text-xl font-black leading-none">40%</span>
-                    <span className="text-[10px] font-bold">OFF</span>
-                  </motion.div>
+                  {/* Exclusive badge */}
+                  <div className="absolute top-4 right-0 translate-x-3 bg-[#8B5E3C] text-white text-[10px] font-bold px-3 py-1.5 rounded-full shadow-lg tracking-wide uppercase">
+                    Exclusive Gift Set
+                  </div>
                 </div>
 
-                {/* Background decoration */}
-                <div className="absolute -inset-4 bg-gradient-to-br from-[#10b981]/10 to-transparent rounded-3xl -z-10" />
+                {/* Slider arrows */}
+                <div className="absolute left-0 bottom-1/2 translate-y-1/2 -translate-x-3 flex flex-col gap-2">
+                  <button onClick={prev} className="w-9 h-9 rounded-full bg-white shadow-md border border-[#E8D8C4] flex items-center justify-center text-[#555] hover:text-[#8B5E3C] hover:border-[#D4AF37] transition-all">
+                    <ChevronLeft size={16} />
+                  </button>
+                  <button onClick={next} className="w-9 h-9 rounded-full bg-white shadow-md border border-[#E8D8C4] flex items-center justify-center text-[#555] hover:text-[#8B5E3C] hover:border-[#D4AF37] transition-all">
+                    <ChevronRight size={16} />
+                  </button>
+                </div>
               </motion.div>
-            </div>
+            </AnimatePresence>
           </div>
+        </div>
 
-          {/* Slide indicators */}
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2">
-            {SLIDES.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrent(i)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${i === current ? 'bg-[#0f172a] w-8' : 'bg-[#0f172a]/30 w-3'}`}
-              />
-            ))}
-          </div>
-        </motion.div>
-      </AnimatePresence>
+        {/* Slide dots */}
+        <div className="flex justify-center gap-2 pb-6">
+          {SLIDES.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setCurrent(i)}
+              className={`rounded-full transition-all duration-300 ${i === current ? 'bg-[#8B5E3C] w-6 h-2' : 'bg-[#8B5E3C]/25 w-2 h-2'}`}
+            />
+          ))}
+        </div>
+      </div>
 
-      {/* Trust Badges */}
-      <div className="bg-white border-b border-gray-100">
+      {/* Trust badges strip */}
+      <div className="bg-white border-y border-[#E8D8C4]/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {TRUST_BADGES.map(({ icon: Icon, label, sub }) => (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 divide-y lg:divide-y-0 lg:divide-x divide-[#E8D8C4]/40">
+            {TRUST_BADGES.map(({ icon: Icon, label, sub }, i) => (
               <motion.div
                 key={label}
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="flex items-center gap-3"
+                transition={{ delay: i * 0.07 }}
+                className="flex items-center gap-3 px-4 py-2 lg:py-0"
               >
-                <div className="w-10 h-10 bg-[#0f172a]/5 rounded-xl flex items-center justify-center shrink-0">
-                  <Icon size={18} className="text-[#0f172a]" />
+                <div className="w-10 h-10 rounded-full bg-[#FAF8F5] border border-[#E8D8C4] flex items-center justify-center shrink-0">
+                  <Icon size={17} className="text-[#8B5E3C]" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-gray-900">{label}</p>
-                  <p className="text-xs text-gray-500">{sub}</p>
+                  <p className="text-sm font-bold text-[#1F1F1F]">{label}</p>
+                  <p className="text-[11px] text-[#777] mt-0.5">{sub}</p>
                 </div>
               </motion.div>
             ))}
