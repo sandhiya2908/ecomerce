@@ -14,36 +14,25 @@ const PHOTOS = [
 
 export default function InstagramGallery() {
   return (
-    <section className="py-12 bg-white">
+    <section className="py-10 bg-white border-t border-[#E8D8C4]/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-6"
-        >
-          <p className="text-[#8B5E3C] text-[11px] font-bold uppercase tracking-[0.2em] mb-1">Follow Us</p>
-          <h2 className="text-[18px] font-bold text-[#1F1F1F] uppercase tracking-wide">@luxe.store</h2>
-          <p className="text-[#777] text-[11px] mt-1">Tag #LUXEStore to be featured</p>
+        <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+          className="text-center mb-6">
+          <p className="text-[#8B5E3C] text-[10px] font-bold uppercase tracking-[0.22em] mb-1">Follow Us</p>
+          <h2 className="text-[15px] font-bold text-[#1F1F1F] uppercase tracking-wide">@luxe.store</h2>
+          <p className="text-[#777] text-[11px] mt-0.5">Tag #LUXEStore to be featured</p>
         </motion.div>
 
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
           {PHOTOS.map((src, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, scale: 0.94 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.06 }}
-              className="relative overflow-hidden aspect-square bg-[#FAF8F5] group cursor-pointer"
-            >
-              <img
-                src={src}
-                alt={`Post ${i + 1}`}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-              />
+            <motion.div key={i}
+              initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }} transition={{ delay: i * 0.06 }}
+              className="relative overflow-hidden aspect-square bg-[#FAF8F5] group cursor-pointer">
+              <img src={src} alt=""
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
               <div className="absolute inset-0 bg-[#8B5E3C]/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                <ExternalLink size={18} className="text-white" />
+                <ExternalLink size={16} className="text-white" />
               </div>
             </motion.div>
           ))}
