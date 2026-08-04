@@ -30,12 +30,13 @@ export default function LoginPage() {
   const onSubmit = async (data: FormData) => {
     setIsLoading(true);
     try {
-      // Simulate auth — replace with Firebase in production
+      // Simulate customer auth — replace with real Firebase/backend call in production
       await new Promise(r => setTimeout(r, 1200));
       setUser({
         id: 'user-1',
         email: data.email,
         name: data.email.split('@')[0].replace('.', ' ').replace(/\b\w/g, c => c.toUpperCase()),
+        role: 'customer',
         addresses: [],
         paymentMethods: [],
         createdAt: new Date().toISOString(),
@@ -57,6 +58,7 @@ export default function LoginPage() {
       email: 'demo@gmail.com',
       name: 'Demo User',
       avatar: 'https://i.pravatar.cc/80?img=52',
+      role: 'customer',
       addresses: [],
       paymentMethods: [],
       createdAt: new Date().toISOString(),

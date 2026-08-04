@@ -100,6 +100,7 @@ export interface User {
   phone?: string;
   dateOfBirth?: string;
   gender?: string;
+  role?: 'customer' | 'admin';
   addresses: Address[];
   defaultAddressId?: string;
   paymentMethods: PaymentMethod[];

@@ -2,6 +2,14 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { User } from '@/lib/types';
 
+/**
+ * Customer authentication store.
+ *
+ * Persists to 'auth-store' in localStorage.
+ * Completely isolated from admin auth — never read or written by any admin code.
+ * The admin panel uses useAdminAuthStore ('admin-auth-store') exclusively.
+ */
+
 interface AuthStore {
   user: User | null;
   isLoading: boolean;
